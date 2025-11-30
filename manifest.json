@@ -1,0 +1,151 @@
+{
+  "name": "mcp-cloudflare",
+  "description": "DNS automation for tenant provisioning via Cloudflare API",
+  "version": "1.0.0",
+  "owner": "SmarterMCP",
+  "owner_tenant_id": "3db1a82a-028b-48c5-b20f-da873724c069",
+  "type": "infrastructure",
+  "entry": "dist/index.js",
+  "permissions": [
+    "dns:write",
+    "zone:read"
+  ],
+  "functions": {
+    "createTenantSubdomain": {
+      "description": "Creates a DNS subdomain for a tenant automatically",
+      "parameters": {
+        "tenantId": {
+          "type": "string",
+          "required": true,
+          "description": "UUID of the tenant"
+        },
+        "tenantSlug": {
+          "type": "string",
+          "required": true,
+          "description": "Subdomain slug (e.g., 'nunex' for nunex.smarterbot.cl)"
+        },
+        "domain": {
+          "type": "string",
+          "required": false,
+          "default": "smarterbot.cl",
+          "description": "Base domain"
+        },
+        "type": {
+          "type": "string",
+          "required": false,
+          "default": "CNAME",
+          "enum": ["A", "AAAA", "CNAME"],
+          "description": "DNS record type"
+        },
+        "target": {
+          "type": "string",
+          "required": false,
+          "description": "Target for CNAME/A record"
+        },
+        "proxied": {
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Enable Cloudflare proxy (recommended)"
+        },
+        "ttl": {
+          "type": "number",
+          "required": false,
+          "default": 3600,
+          "description": "TTL in seconds"
+        }
+      },
+      "returns": {
+        "success": "boolean",
+        "subdomain": "string",
+        "recordId": "string",
+        "metadata": "object"
+      }
+    },
+    "deleteTenantSubdomain": {
+      "description": "Deletes DNS entries for a tenant",
+      "parameters": {
+        "tenantId": {
+          "type": "string",
+          "required": true,
+          "description": "UUID of the tenant"
+        },
+        "subdomain": {
+          "type": "string",
+          "required": true,
+          "description": "Full subdomain to delete"
+        }
+      },
+      "returns": {
+        "success": "boolean",
+        "subdomain": "string",
+        "recordId": "string"
+      }
+    },
+    "validateDomain": {
+      "description": "Validate domain formatting and availability",
+      "parameters": {
+        "subdomain": {
+          "type": "string",
+          "required": true,
+          "description": "Subdomain slug to validate"
+        },
+        "domain": {
+          "type": "string",
+          "required": false,
+          "default": "smarterbot.cl",
+          "description": "Base domain"
+        }
+      },
+      "returns": {
+        "valid": "boolean",
+        "available": "boolean",
+        "reason": "string",
+        "suggestions": "string[]"
+      }
+    },
+    "listTenantDomains": {
+      "description": "List all active domains for a tenant",
+      "parameters": {
+        "tenantId": {
+          "type": "string",
+          "required": true,
+          "description": "UUID of the tenant"
+        }
+      },
+      "returns": {
+        "domains": "TenantDomain[]"
+      }
+    },
+    "healthCheck": {
+      "description": "Verify connectivity with Cloudflare API",
+      "parameters": {},
+      "returns": {
+        "healthy": "boolean",
+        "message": "string"
+      }
+    }
+  },
+  "integrations": {
+    "cloudflare": {
+      "required": true,
+      "api_version": "v4",
+      "scopes": ["Zone.DNS:Edit", "Zone.Zone:Read"]
+    },
+    "supabase": {
+      "required": true,
+      "tables": ["tenant_domains", "tenants"]
+    }
+  },
+  "deployment": {
+    "environment": "production",
+    "runtime": "node",
+    "min_version": "18.0.0"
+  },
+  "metadata": {
+    "created_at": "2025-11-30",
+    "last_updated": "2025-11-30",
+    "status": "ready-for-activation",
+    "documentation": "README.md"
+  }
+}

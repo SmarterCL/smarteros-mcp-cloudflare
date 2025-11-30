@@ -1,0 +1,26 @@
+{
+  "name": "@smarteros/mcp-cloudflare",
+  "version": "1.0.0",
+  "description": "Cloudflare DNS MCP for SmarterOS multi-tenant subdomain management",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node scripts/test-connection.js",
+    "provision": "node scripts/provision-tenant.js"
+  },
+  "keywords": ["smarteros", "mcp", "cloudflare", "dns", "multi-tenant"],
+  "author": "SmarterOS",
+  "license": "MIT",
+  "dependencies": {
+    "cloudflare": "^3.5.0",
+    "@supabase/supabase-js": "^2.43.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}
