@@ -10,13 +10,13 @@ echo "🔧 Activando MCP Cloudflare..."
 # 1. Verificar token
 echo "✓ Verificando Cloudflare API Token..."
 curl -s "https://api.cloudflare.com/client/v4/user/tokens/verify" \
-  -H "Authorization: Bearer tLFHLAQnpmC0y9xfEVQhRQ0xISSCYohGdQRtJoHw" | jq .
+  -H "Authorization: Bearer REDACTED_CF_TOKEN" | jq .
 
 # 2. Listar zonas disponibles
 echo ""
 echo "✓ Zonas disponibles:"
 curl -s "https://api.cloudflare.com/client/v4/zones" \
-  -H "Authorization: Bearer tLFHLAQnpmC0y9xfEVQhRQ0xISSCYohGdQRtJoHw" | jq -r '.result[] | "\(.name): \(.id)"'
+  -H "Authorization: Bearer REDACTED_CF_TOKEN" | jq -r '.result[] | "\(.name): \(.id)"'
 
 # 3. Instalar dependencias
 echo ""
@@ -34,7 +34,7 @@ node -e "
 const { CloudflareMCP } = require('./dist/index.js');
 const mcp = new CloudflareMCP(
   {
-    apiToken: 'tLFHLAQnpmC0y9xfEVQhRQ0xISSCYohGdQRtJoHw',
+    apiToken: 'REDACTED_CF_TOKEN',
     zoneId: '2cd9e927c040cd0351c908068f81b069',
     primaryDomain: 'smarterbot.cl'
   },
